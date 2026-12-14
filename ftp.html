@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>FTP</title>
+</head>
+<body>
+<a href="index.html">Menu</a>
+ FTP
+sudo apt install vsftpd
+ /etc/vsftpd.conf
+listen_ipv6=YES
+local_enable=YES
+write_enable=YES
+anon_root=/srv/ftp/public
+no_anon_password=YES
+hide_ids=YES
+chroot_local_user=YES
+allow_writeable_chroot=YES
+userlist_enable=YES
+userlist_file=/etc/vsftpd.user_list
+userlist_deny=NO
+ /etc/vsftpd.user_list
+student001
+anonymous
+ftp
+ Katalog
+sudo mkdir -p /srv/ftp/public
+sudo chown -R nobody:nogroup /srv/ftp
+sudo chmod -R 755 /srv/ftp
+sudo systemctl restart vsftpd
+ Grupy
+sudo addgroup nauczyciele
+sudo useradd -d /srv/ftp/nauczyciele -s /usr/sbin/noshell nauczyciel001
+sudo passwd nauczyciel001
+sudo usermod -aG nauczyciele nauczyciel001
+sudo chown :nauczyciele /srv/ftp/nauczyciele/wspolne
+sudo chmod 770 /srv/ftp/nauczyciele/wspolne
+ /usr/sbin/noshell dopisz do /etc/shells
+ Test
+ftp 192.168.10.10
+</body>
+</html>

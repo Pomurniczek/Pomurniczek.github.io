@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>NAT</title>
+</head>
+<body>
+<a href="index.html">Menu</a>
+ NAT
+ /etc/sysctl.conf
+net.ipv4.ip_forward=1
+sudo sysctl -p
+sudo iptables -t nat -A POSTROUTING -o enp0s3 -j MASQUERADE
+sudo apt install iptables-persistent
+sudo iptables-save
+ enp0s3 = karta WAN
+ Test (klient)
+ping 8.8.8.8
+</body>
+</html>

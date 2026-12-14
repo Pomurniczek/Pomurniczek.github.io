@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>DHCP</title>
+</head>
+<body>
+<a href="index.html">Menu</a>
+ DHCP
+sudo apt install isc-dhcp-server
+sudo systemctl stop isc-dhcp-server
+ /etc/default/isc-dhcp-server
+INTERFACESv4="LAN"
+ /etc/dhcp/dhcpd.conf
+authoritative;
+subnet 192.168.10.0 netmask 255.255.255.0 {
+  range 192.168.10.100 192.168.10.200;
+  option domain-name-servers 192.168.10.10;
+  option domain-name "egzamin.local";
+  option subnet-mask 255.255.255.0;
+  option routers 192.168.10.10;
+  option broadcast-address 192.168.10.255;
+  default-lease-time 600;
+  max-lease-time 7200;
+}
+host klient1 {
+  hardware ethernet AA:BB:CC:DD:EE:FF;
+  fixed-address 192.168.10.100;
+}
+ Start
+sudo systemctl restart isc-dhcp-server
+sudo dhcp-lease-list
+</body>
+</html>

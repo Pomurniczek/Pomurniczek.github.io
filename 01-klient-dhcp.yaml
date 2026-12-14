@@ -1,0 +1,9 @@
+# KLIENT (Ubuntu): adres z DHCP
+# /etc/netplan/01-klient.yaml, chmod 600
+# Wpisz nazwę swojej karty (ip a), np. ens33 / enp0s3
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: true

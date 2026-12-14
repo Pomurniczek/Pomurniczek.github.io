@@ -1,0 +1,25 @@
+# SERWER: WAN (Internet, DHCP) + LAN (sieć lokalna, statyczny)
+# Zapisz jako /etc/netplan/00-server.yaml, chmod 600
+# Wpisz MAC-i swoich kart (ip a / ip link)
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    WAN:
+      match:
+        macaddress: "00:0c:29:aa:aa:01"
+      set-name: WAN
+      dhcp4: true
+    LAN:
+      match:
+        macaddress: "00:0c:29:aa:aa:02"
+      set-name: LAN
+      dhcp4: false
+      addresses:
+        - 192.168.10.10/24
+      nameservers:
+        addresses:
+          - 192.168.10.10
+          - 8.8.8.8
+        search:
+          - egzamin.local

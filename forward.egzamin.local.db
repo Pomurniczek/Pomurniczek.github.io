@@ -1,0 +1,13 @@
+; -> /etc/bind/forward.egzamin.local.db   (serial +1 przy każdej zmianie!)
+$TTL    604800
+@       IN      SOA     server00.egzamin.local. root.server00.egzamin.local. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+@        IN      NS      server00.egzamin.local.
+server00 IN      A       192.168.10.10
+klient1  IN      A       192.168.10.100
+ubdesk   IN      CNAME   klient1.egzamin.local.

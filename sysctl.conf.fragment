@@ -1,0 +1,2 @@
+# -> w /etc/sysctl.conf odkomentuj / dopisz tę linię, potem: sudo sysctl -p
+net.ipv4.ip_forward=1

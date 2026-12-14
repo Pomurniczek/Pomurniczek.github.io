@@ -1,0 +1,12 @@
+; -> /etc/bind/reverse.egzamin.local.db   (serial +1 przy każdej zmianie!)
+$TTL    604800
+@       IN      SOA     server00.egzamin.local. root.server00.egzamin.local. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+@       IN      NS      server00.egzamin.local.
+10      IN      PTR     server00.egzamin.local.
+100     IN      PTR     klient1.egzamin.local.

@@ -1,0 +1,14 @@
+// -> /etc/bind/named.conf.local
+zone "egzamin.local" IN {
+    type primary;
+    file "/etc/bind/forward.egzamin.local.db";
+    allow-update { none; };
+    allow-transfer { none; };
+};
+
+zone "10.168.192.in-addr.arpa" IN {
+    type primary;
+    file "/etc/bind/reverse.egzamin.local.db";
+    allow-update { none; };
+    allow-transfer { none; };
+};
